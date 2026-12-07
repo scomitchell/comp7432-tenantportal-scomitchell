@@ -32,7 +32,7 @@
 
 ## 4. Release gate
 
-- **Release decision:** GO
+- **Release decision:** GO.
 - **Decision reason:** Item is not a blocker; minor enhancement needed.
 - **GitHub Actions run:** [View GitHub Actions run]
 - **Release tag if GO:** `v0.9.0-rc1`
