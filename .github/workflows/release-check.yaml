@@ -26,7 +26,7 @@ jobs:
           exit 1
           fi
           if grep -q '<FILL IN>' docs/testing/MVP_TEST_RECORD.md; then
-          echo "Complete every Week 10 evidence field."
+          echo "Complete every release check evidence field."
           exit 1
           fi
           grep -q '^Release decision: GO$' docs/testing/MVP_TEST_RECORD.md
