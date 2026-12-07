@@ -34,7 +34,7 @@
 
 - **Release decision:** GO
 - **Decision reason:** Item is not a blocker; minor enhancement needed.
-- **GitHub Actions run:** [View GitHub Actions run]
+- **GitHub Actions run:** [View GitHub Actions run](https://github.com/scomitchell/comp7432-tenantportal-scomitchell/actions/runs/47744462979)
 - **Release tag if GO:** `v0.9.0-rc1`
 
 ## 5. Engineering and AI Use Log
