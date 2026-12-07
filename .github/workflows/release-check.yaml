@@ -1,0 +1,32 @@
+name: Release Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  release-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile the TenantPortal app
+        working-directory: tenantportal-gradio
+        run: |
+          test -f app.py
+          test -f requirements.txt
+          python -m py_compile app.py
+      - name: Verify release evidence and secret hygiene
+        run: |
+          test -f docs/testing/MVP_TEST_RECORD.md
+          if git ls-files | grep -Eq '(^|/)\.env$'; then
+          echo "A tracked .env file is not allowed."
+          exit 1
+          fi
+          if grep -q '<FILL IN>' docs/testing/MVP_TEST_RECORD.md; then
+          echo "Complete every Week 10 evidence field."
+          exit 1
+          fi
+          grep -q '^Release decision: GO$' docs/testing/MVP_TEST_RECORD.md
