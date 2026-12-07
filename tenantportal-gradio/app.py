@@ -470,6 +470,10 @@ footer {
     line-height: 1.65;
 }
 
+.tp-disclaimer strong {
+    color: #172033 !important;
+}
+
 .tp-footer {
     padding-top: 24px;
     text-align: center;
