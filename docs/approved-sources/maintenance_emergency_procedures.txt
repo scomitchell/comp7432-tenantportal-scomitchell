@@ -1,0 +1,47 @@
+source_id: GUIDE-AMEN-04
+
+title: Building Rules, Laundry, and Amenities Guide
+
+owner: Building Facilities Team
+
+effective_date: 2026-08-15
+
+last_reviewed: 2026-10-01
+
+
+
+BUILDING RULES, LAUNDRY, AND AMENITIES GUIDE
+
+
+
+Section 1.1: Laundry Room Location and Hours
+
+The shared resident laundry facility is located in the basement level (Level B1), accessible via the rear stairwell or main elevator using your building key fob.
+
+- Operating Hours: 6:00 AM to 11:00 PM daily. Machines automatically lock power cycles at 10:45 PM to prevent overnight noise disturbances.
+
+
+
+Section 1.2: Paying for Laundry via Mobile App
+
+Laundry machines do not accept quarters or cash. Residents must use the WashConnect mobile app (iOS and Android) or reload a physical WashConnect smart card at the B1 lobby kiosk.
+
+- Wash Cycle: $2.50 per load (35 minutes).
+
+- Dry Cycle: $2.00 per load (45 minutes).
+
+- App Setup: Download WashConnect, select Building Code HV-884, and link a debit or credit card to add funds in $10.00 increments.
+
+
+
+Section 2.1: Package Delivery and Lockers
+
+USPS mail is delivered to the main lobby mailboxes. Carrier parcels (UPS, FedEx, Amazon) are placed in the secure smart parcel lockers in the vestibule. A unique 6-digit pickup code is sent via SMS and email upon delivery. Packages left uncollected for more than 72 hours are moved to the management storage room.
+
+
+
+Section 3.1: Quiet Hours and Trash Disposal
+
+- Quiet Hours: Sunday through Thursday from 10:00 PM to 7:00 AM; Friday and Saturday from 11:00 PM to 8:00 AM.
+
+- Trash and Recycling: Chutes on each floor are open from 7:00 AM to 10:00 PM. Cardboard boxes must be flattened and placed in the blue recycling bins located in the basement trash room.

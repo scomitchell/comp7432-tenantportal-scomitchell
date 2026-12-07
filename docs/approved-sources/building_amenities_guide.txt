@@ -1,0 +1,39 @@
+source_id: SOP-MAINT-02
+
+title: Maintenance Request and Emergency Escalation SOP
+
+owner: Maintenance & Facilities Dispatch
+
+effective_date: 2026-09-01
+
+last_reviewed: 2026-11-10
+
+
+
+MAINTENANCE REQUEST AND EMERGENCY ESCALATION SOP
+
+
+
+Section 1.1: Submitting a Routine Maintenance Request
+
+Non-emergency repairs (such as leaky faucets, appliance malfunctions, broken blinds, or burned-out hallway lights) must be submitted through the online Maintenance Ticket Form (portal.harborviewliving.example/maintenance).
+
+- Required Information: Unit number, issue category, brief description, permission-to-enter selection, and up to two photos.
+
+- Response SLA: Routine tickets are reviewed within 1 business day and scheduled for repair within 2 to 3 business days between 9:00 AM and 5:00 PM.
+
+
+
+Section 2.1: Urgent and Emergency Maintenance (24/7 Dispatch)
+
+Do not submit an online ticket for active emergencies. Call the 24/7 Emergency Maintenance Dispatch Line immediately at (617) 555-0194.
+
+- Qualifying Emergencies: Active water leaks or burst pipes, complete loss of heat when outdoor temperatures are below 55°F, total electrical power outage confined to your unit, gas odors (call 911 first), or broken exterior entry locks.
+
+
+
+Section 3.1: Lockouts and Lost Keys
+
+- During Business Hours (Monday–Friday, 9:00 AM – 5:00 PM): Visit the leasing office with a valid photo ID for a complimentary temporary key loan.
+
+- After Hours: Contact the 24/7 Emergency Dispatch Line. A $75.00 after-hours lockout fee applies and is billed directly to the tenant's online portal ledger.
