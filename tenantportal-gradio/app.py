@@ -1,4 +1,10 @@
-
+import csv
+import json
+import os
+import threading
+import uuid
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import gradio as gr
 
 
@@ -11,6 +17,85 @@ APP_TITLE = "TenantPortal Multimodal Help"
 # Public ElevenLabs agent identifier.
 # This is not an API key or private credential.
 ELEVENLABS_AGENT_ID = "agent_2001m9760cqtfddse2kxfcqxqctx"
+
+REVIEW_LOG_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "unsupported_review_log.csv"
+)
+
+
+def log_unsupported_case(question: str, agent_response: str):
+    file_exists = os.path.isfile(REVIEW_LOG_PATH)
+    case_id = f"CASE-{uuid.uuid4().hex[:6].upper()}"
+    timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+
+    with open(REVIEW_LOG_PATH, mode="a", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        if not file_exists:
+            writer.writerow([
+                "case_id",
+                "timestamp",
+                "question_summary",
+                "support_status",
+                "reason",
+                "owner",
+                "status"
+            ])
+        writer.writerow([
+            case_id,
+            timestamp,
+            question,
+            "unsupported",
+            "No approved source in TenantPortal knowledge base",
+            "Property Management Ops",
+            "OPEN"
+        ])
+    print(f"[LOGGED] {case_id} | {question} -> {REVIEW_LOG_PATH}")
+    return case_id
+
+
+class ExceptionLogHandler(BaseHTTPRequestHandler):
+    def _send_cors_headers(self):
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self._send_cors_headers()
+        self.end_headers()
+
+    def do_POST(self):
+        if self.path != "/log-exception":
+            self.send_response(404)
+            self.end_headers()
+            return
+
+        length = int(self.headers.get("Content-Length", 0))
+        body = self.rfile.read(length).decode("utf-8")
+        payload = json.loads(body) if body else {}
+
+        case_id = log_unsupported_case(
+            payload.get("question", "Unknown query"),
+            payload.get("response", "")
+        )
+
+        response_bytes = json.dumps({"status": "logged", "case_id": case_id}).encode("utf-8")
+        self.send_response(200)
+        self._send_cors_headers()
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(response_bytes)))
+        self.end_headers()
+        self.wfile.write(response_bytes)
+
+    def log_message(self, format, *args):
+        return
+
+
+def start_log_server():
+    server = ThreadingHTTPServer(("127.0.0.1", 7862), ExceptionLogHandler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
 
 
 # ============================================================
@@ -460,6 +545,7 @@ let conversation = null;
 let conversationMode = null;
 let connectionBusy = false;
 let pendingTypedMessages = [];
+let lastUserQuestion = "";
 
 function getElement(id) {{
     return document.getElementById(id);
@@ -472,20 +558,12 @@ function setStatus(message) {{
     }}
 }}
 
-function escapeHTML(value) {{
-    return String(value).replace(/[&<>"']/g, function(character) {{
-        return {{
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        }}[character];
-    }});
-}}
-
 function addMessage(role, text) {{
     if (!text || !String(text).trim()) return;
+
+    if (role === "user") {{
+        lastUserQuestion = String(text).trim();
+    }}
 
     const messageArea = getElement("tp-messages");
     if (!messageArea) return;
@@ -589,6 +667,31 @@ function handleSDKMessage(data) {{
     }}
 
     addMessage(parsed.role, parsed.text);
+
+    const lowerText = parsed.text.toLowerCase();
+    const isAbstention =
+        lowerText.includes("do not have that in the approved") ||
+        lowerText.includes("don't have that in the approved") ||
+        lowerText.includes("approved tenantportal reference documents") ||
+        lowerText.includes("cannot verify");
+
+    if (parsed.role === "agent" && isAbstention) {{
+        fetch("http://127.0.0.1:7862/log-exception", {{
+            method: "POST",
+            headers: {{ "Content-Type": "application/json" }},
+            body: JSON.stringify({{
+                question: lastUserQuestion || "Unknown query",
+                response: parsed.text
+            }})
+        }})
+        .then(res => res.json())
+        .then(result => {{
+            if (result.case_id) {{
+                setStatus("Logged for staff review (" + result.case_id + ")");
+            }}
+        }})
+        .catch(err => console.error("Failed to log exception:", err));
+    }}
 }}
 
 function createSessionOptions(isVoice) {{
@@ -887,7 +990,7 @@ APP_HTML = """
         <section class="tp-categories">
 
             <article class="tp-category">
-                <div class="tp-category-icon">📄</div>
+                <div class="tp-category-icon">📋</div>
                 <h3>Lease Information</h3>
                 <p>
                     Ask general questions about lease information
@@ -922,7 +1025,7 @@ APP_HTML = """
 
                 <div class="tp-chat-heading">
 
-                    <div class="tp-agent-avatar">✦</div>
+                    <div class="tp-agent-avatar">💬</div>
 
                     <div>
                         <h3>Ask TenantPortal</h3>
@@ -949,7 +1052,7 @@ APP_HTML = """
 
                 <div id="tp-welcome" class="tp-welcome">
 
-                    <div class="tp-welcome-icon">💬</div>
+                    <div class="tp-welcome-icon">👋</div>
 
                     <h3>Welcome to TenantPortal</h3>
 
@@ -994,7 +1097,7 @@ APP_HTML = """
                         class="tp-button tp-voice-button"
                         type="button"
                         onclick="window.tenantPortalToggleVoice()">
-                        🎙 Start voice chat
+                        🎙️ Start voice chat
                     </button>
 
                     <button
@@ -1030,7 +1133,7 @@ APP_HTML = """
 
 
         <footer class="tp-footer">
-            TenantPortal · Resident Information & Assistance
+            TenantPortal &middot; Resident Information & Assistance
         </footer>
 
     </main>
@@ -1062,6 +1165,7 @@ with gr.Blocks(
 # ============================================================
 
 if __name__ == "__main__":
+    start_log_server()
     demo.launch(
         server_name="127.0.0.1",
         server_port=7861,

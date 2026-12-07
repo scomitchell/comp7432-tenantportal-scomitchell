@@ -1,0 +1,2 @@
+case_id,timestamp,question_summary,support_status,reason,owner,status
+CASE-3A8871,2026-12-07 04:20:57 UTC,Where is the nearest club?,unsupported,No approved source in TenantPortal knowledge base,Property Management Ops,OPEN
